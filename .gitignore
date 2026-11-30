@@ -1,1 +1,6 @@
 *:Zone.Identifier
+*.log
+*.log.*
+*.bak
+**/tmux/.config/tmux/plugins/
+**/nvim/**/plugin/packer_compiled.lua

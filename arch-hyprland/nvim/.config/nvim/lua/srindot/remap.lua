@@ -12,7 +12,8 @@
 --  [EDITING]
 --  J / K       : Move selected lines Up/Down (Visual Mode)
 --  J           : Join line below to current line (keeps cursor stable)
---  <Space>s    : Search & Replace the word under cursor
+--  <Space>rw   : Search & Replace the word under cursor
+--  <Space>cx   : chmod +x current file
 --  Esc         : Clear search highlights (turn off the yellow markers)
 --
 --  [CLIPBOARD]
@@ -66,10 +67,10 @@ vim.keymap.set({ "n", "v" }, "<leader>d", [["_d]])
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 
 -- Search and Replace the word under cursor (Refactoring Tool)
-vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
+vim.keymap.set("n", "<leader>rw", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
 
 -- Make file executable (Useful for scripts)
-vim.keymap.set("n", "<leader>x", "<cmd>!chmod +x %<CR>", { silent = true })
+vim.keymap.set("n", "<leader>cx", "<cmd>!chmod +x %<CR>", { silent = true, desc = "chmod +x file" })
 
 -- Source the current file (Reload config)
 vim.keymap.set("n", "<leader><leader>", function()

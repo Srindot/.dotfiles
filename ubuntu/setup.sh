@@ -1,24 +1,17 @@
 #!/bin/bash
+set -e
+cd "$(dirname "$0")"
 
-# Update system
-echo "Updating system..."
-sudo pacman -Syu --noconfirm
+sudo apt update
+sudo apt install -y stow git xclip
 
-# Install necessary packages
-echo "Installing required packages..."
-while read -r package; do
-  sudo pacman -S --noconfirm "$package"
-done < packages.txt
+# usage: ./setup.sh [pkg ...]   (default: the cross-platform set)
+pkgs=("$@")
+[ ${#pkgs[@]} -eq 0 ] && pkgs=(nvim tmux kitty btop fastfetch starship)
+for pkg in "${pkgs[@]}"; do
+  stow -t "$HOME" "$pkg"
+done
 
-# Stow configurations
-echo "Applying dotfile configurations..."
-stow bash
-stow fastfetch
-stow hyprland
-stow images
-stow kitty
-stow nvim
-stow rofi
-stow waybar
-
-echo "Setup complete!"
+# tmux plugins
+[ -d ~/.tmux/plugins/tpm ] || git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+[ -d ~/.config/tmux/plugins/catppuccin/tmux ] || git clone -b v2.1.3 https://github.com/catppuccin/tmux ~/.config/tmux/plugins/catppuccin/tmux

@@ -1,7 +1,5 @@
 #!/bin/bash
-
-# Create a Wi-Fi hotspot with the updated settings and specify IP range
-nmcli dev wifi hotspot ifname wlan0 ssid stimp password alpha_12 
-# Show the password for the hotspot
+# Usage: HOTSPOT_PASS=... ./create_hotspot.sh [ssid] [iface]
+: "${HOTSPOT_PASS:?set HOTSPOT_PASS}"
+nmcli dev wifi hotspot ifname "${2:-wlan0}" ssid "${1:-stimp}" password "$HOTSPOT_PASS"
 nmcli dev wifi show-password
-

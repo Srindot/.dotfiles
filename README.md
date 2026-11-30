@@ -1,72 +1,46 @@
-# Dot Files for Hyprland Arch Experience
-This repository contains my **dotfiles** for my Windows, and Arch system.
+# dotfiles
 
+Configs per machine. Each Linux folder is a set of GNU Stow packages (`<pkg>/.config/<app>`).
 
-## Devices  
-- **WSL-arch**: Windows Subsystem for Linux (Arch Distro)
-- **Windows**: Windows Config files 
-- **Arch Hyprland IGPU**: Arch linux with Hyprland on IGPU. 
-- **Arch Hyprland DGPU**: Arch linux with Hyprland on DGPU. 
+| Folder | Target |
+|---|---|
+| `arch-hyprland/` | Arch + Hyprland |
+| `ubuntu/` | Ubuntu |
+| `wsl/` | WSL |
+| `windows-configs/` | Windows (komorebi, yasb, AHK, PowerShell, nvim) |
+| `hyprland-igpu/` | old Arch iGPU setup, unmaintained |
 
-
----
-## Packages Configs
-
-The following package configs are available in this repository.
-
-### In Arch Linux
-- **Kitty**
-- **Hyprland suite** ( Hyprland, Hyprpaper, Hypridle, Hyprlock)
-- **btop**
-- **eww**
-- **fastfetch** 
-- **nvim** 
-- **rofi**
-- **starship**
-- **tmux**
-- **waybar**
-
-### In WSL
-- **btop**
-- **fastfetch**
-- **nvim**
-- **starship**
-- **tmux**
-
-### In Windows 
-- **AHK**
-- **Komorebi**
-- **Yasb**
-
-## Quick Set Up 
-
-#### Clone the repository:
+## Linux / WSL
 
 ```bash
-git clone https://github.com/Srindot/MeeDot-.-Files.git
-cd hyprland-dotfiles
+git clone https://github.com/Srindot/.dotfiles.git ~/dotfiles
+cd ~/dotfiles/<folder>
+./setup.sh            # arch: installs packages.txt, stows everything
+                      # ubuntu: stows nvim tmux kitty btop fastfetch starship
+./setup.sh nvim tmux  # ubuntu: stow only these
 ```
-### Linux & Wsl
 
-For easy setup in linux and wsl, install GNU Stow for easy deployment through symbolic links:
+Manual: `stow -d ~/dotfiles/<folder> -t ~ <pkg>`
 
-#### Install GNU Stow
-
-Make sure GNU Stow is installed:
+tmux needs TPM and catppuccin (`setup.sh` clones both):
 
 ```bash
-sudo pacman -S stow  # Arch-based systems
-
+git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+git clone -b v2.1.3 https://github.com/catppuccin/tmux ~/.config/tmux/plugins/catppuccin/tmux
 ```
-#### Deploy Dotfiles with Stow
 
-Run the following command to deploy the dotfile through symlink :
+## Windows
 
-```bash
-stow hyprland waybar rofi nvim kitty
+No stow. Symlink from an elevated PowerShell:
 
+```powershell
+New-Item -ItemType SymbolicLink -Path "$env:LOCALAPPDATA\nvim" -Target "$HOME\dotfiles\windows-configs\nvim"
+New-Item -ItemType SymbolicLink -Path $PROFILE -Target "$HOME\dotfiles\windows-configs\powershell\Microsoft.PowerShell_profile.ps1"
 ```
-### Windows 
 
-For windows, there is no working stow alternative. Set up the symbolic links manually following the powershell commands.
+Same pattern for `komorebi/`, `yasb/`, `ahk/`.
 
+## Notes
+
+- nvim: lazy.nvim, leader is `Space`. Keymaps are listed at the top of `lua/srindot/remap.lua`.
+- `create_hotspot.sh`: `HOTSPOT_PASS=... ./create_hotspot.sh [ssid] [iface]`
