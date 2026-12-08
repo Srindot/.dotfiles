@@ -1,0 +1,15 @@
+{
+    "workbench.colorTheme": "Rosé Pine",
+    "files.autoSave": "afterDelay",
+    "workbench.editorAssociations": {
+        "*.md": "vscode.markdown.preview.editor"
+    },
+    "claudeCode.preferredLocation": "panel",
+
+    // vscode-neovim: real nvim (~/.config/nvim) handles editing
+    "vscode-neovim.neovimExecutablePaths.linux": "/usr/local/bin/nvim",
+    "extensions.experimental.affinity": { "asvetliakov.vscode-neovim": 1 },
+    "editor.lineNumbers": "relative",
+    "editor.cursorSurroundingLines": 8,
+    "window.enableMenuBarMnemonics": false
+}

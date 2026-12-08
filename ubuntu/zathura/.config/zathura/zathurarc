@@ -1,0 +1,26 @@
+# Rose Pine (matches nvim)
+set default-bg          "#191724"
+set default-fg          "#e0def4"
+set statusbar-bg        "#1f1d2e"
+set statusbar-fg        "#e0def4"
+set inputbar-bg         "#191724"
+set inputbar-fg         "#e0def4"
+set notification-bg     "#1f1d2e"
+set notification-fg     "#e0def4"
+set notification-error-bg "#1f1d2e"
+set notification-error-fg "#eb6f92"
+set highlight-color     "rgba(246, 193, 119, 0.4)"
+set highlight-active-color "rgba(235, 111, 146, 0.4)"
+set completion-bg       "#1f1d2e"
+set completion-fg       "#e0def4"
+set completion-highlight-bg "#403d52"
+set completion-highlight-fg "#e0def4"
+
+# Dark pages; toggle with Ctrl+r
+set recolor-darkcolor   "#e0def4"
+set recolor-lightcolor  "#191724"
+set recolor-keephue     true
+
+set selection-clipboard clipboard
+set synctex true
+set adjust-open         "width"

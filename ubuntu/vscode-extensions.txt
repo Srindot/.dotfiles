@@ -1,0 +1,10 @@
+# VS Code extensions. Install all: grep -v "^#" vscode-extensions.txt | xargs -L1 code --install-extension
+# ROS: search "ROS" in the marketplace (the Microsoft one moved to a community publisher)
+asvetliakov.vscode-neovim
+ms-vscode-remote.remote-containers
+ms-vscode-remote.remote-ssh
+ms-toolsai.jupyter
+ms-python.python
+ms-vscode.cpptools-extension-pack
+anthropic.claude-code
+mvllow.rose-pine
